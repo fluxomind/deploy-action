@@ -1,0 +1,13 @@
+# Code owners for fluxomind/deploy-action.
+# Supply chain critical: all changes require Platform Engineering review.
+
+# Source code + action contract
+src/           @fluxomind/platform-engineering
+action.yml     @fluxomind/platform-engineering
+package.json   @fluxomind/platform-engineering
+
+# Bundled output (committed — GitHub Actions does not npm install at runtime)
+dist/          @fluxomind/platform-engineering
+
+# CI / release workflow
+.github/       @fluxomind/platform-engineering

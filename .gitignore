@@ -80,7 +80,9 @@ out
 
 # Nuxt.js build / generate output
 .nuxt
-dist
+# NOTE: `dist/` is intentionally committed — GitHub Actions does not run
+# `npm install` at runtime, so dist/index.js must ship inside the repo.
+# Removed generic `dist` ignore (was here by default from Node template).
 
 # Gatsby files
 .cache/

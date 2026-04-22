@@ -1,0 +1,56 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Semver version to release (without v prefix)'
+        required: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint + test + build
+        run: npm run prepare-release
+
+      - name: Verify dist/ was committed
+        run: |
+          if [ -n "$(git status --porcelain dist/)" ]; then
+            echo "::error::dist/ has uncommitted changes. Run 'npm run build' locally and commit before tagging."
+            git diff dist/
+            exit 1
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          tag_name: ${{ github.ref_name }}
+          body: |
+            ## Fluxomind Deploy Action ${{ github.ref_name }}
+
+            Use in workflow:
+            ```yaml
+            - uses: fluxomind/deploy-action@${{ github.ref_name }}
+              with:
+                token: ${{ '${{' }} secrets.FLUXOMIND_DEPLOY_TOKEN ${{ '}}' }}
+                environment: production
+            ```
+
+            See [README](https://github.com/fluxomind/deploy-action#readme) for full documentation.

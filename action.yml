@@ -1,0 +1,34 @@
+name: 'Fluxomind Deploy'
+description: 'Deploy a Fluxomind extension to a tenant sandbox or production environment'
+author: 'Fluxomind'
+
+inputs:
+  token:
+    description: 'Fluxomind deploy token (read from tenant secret FLUXOMIND_DEPLOY_TOKEN)'
+    required: true
+  environment:
+    description: 'Target environment: staging | production'
+    required: false
+    default: 'staging'
+  extension-path:
+    description: 'Path to the extension folder relative to repo root'
+    required: false
+    default: '.'
+  cli-version:
+    description: 'Version of @fluxomind/cli to use (default: latest)'
+    required: false
+    default: 'latest'
+
+outputs:
+  deployment-id:
+    description: 'ID of the deployment created in the tenant sandbox'
+  version:
+    description: 'Version string of the deployed extension'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+branding:
+  icon: 'upload-cloud'
+  color: 'blue'

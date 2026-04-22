@@ -1,0 +1,45 @@
+{
+  "name": "fluxomind-deploy-action",
+  "version": "1.0.0",
+  "description": "Official GitHub Action to deploy Fluxomind extensions to tenant sandbox or production",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "ncc build src/index.ts -o dist --source-map --license licenses.txt",
+    "lint": "tsc --noEmit",
+    "test": "jest",
+    "prepare-release": "npm run lint && npm run test && npm run build"
+  },
+  "keywords": [
+    "fluxomind",
+    "github-action",
+    "deploy",
+    "cli",
+    "extensions"
+  ],
+  "license": "MIT",
+  "author": "Fluxomind",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fluxomind/deploy-action.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fluxomind/deploy-action/issues"
+  },
+  "homepage": "https://github.com/fluxomind/deploy-action#readme",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/exec": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.0.0",
+    "@vercel/ncc": "^0.38.1",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.3.4",
+    "typescript": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
